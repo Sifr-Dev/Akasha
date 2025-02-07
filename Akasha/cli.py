@@ -1,10 +1,17 @@
 # Akasha prototype entry point (retrieval and MCP serving).
+import argparse
 import sys
 
 
 def main(argv=None):
-    print("not implemented yet")
-    return 1
+    parser = argparse.ArgumentParser(prog="Akasha")
+    parser.add_argument("--version", action="store_true")
+    args = parser.parse_args(argv)
+    if args.version:
+        print("Akasha 0.1.0-proto")
+    else:
+        print("Akasha: prototype ready")
+    return 0
 
 
 if __name__ == "__main__":
