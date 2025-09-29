@@ -1,9 +1,5 @@
 {
-  "name": "akasha",
+  "name": "Akasha",
   "description": "Deterministic citation-grounded retrieval platform with hybrid BM25 + dense ranking and an MCP server",
   "stack": [
     "python"
-  ],
-  "status": "active",
-  "primary_language": "Python"
-}
