@@ -1,5 +1,9 @@
 # Akasha
 
+<img src="assets/negative-mark.svg" alt="Negative" width="56" align="right">
+
+**English** · [العربية](README.ar.md)
+
 **Deterministic, citation-grounded retrieval over local Markdown and text, with a hybrid BM25 + hashed-dense ranker, extractive answers, and a stdio MCP server.**
 
 [![CI](https://github.com/Sifr-Dev/Akasha/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Akasha/actions/workflows/ci.yml)
@@ -111,7 +115,7 @@ $ uv run ruff format --check src tests
 24 files already formatted
 
 $ uv run pytest -q
-175 passed in 5.86s
+219 passed in 4.07s
 
 $ uv run akasha eval
 variant   R@1     R@3     R@5     R@10    MRR     cit-P   cit-R   refusal  p50ms   p95ms
@@ -125,7 +129,7 @@ golden: 26 questions (20 answerable, 6 unanswerable); results -> eval/results.js
 
 The hybrid determinism check re-ran all 26 questions and reported `26/26` byte-identical serialized answer objects.
 
-The 175 tests include 38 canonical Porter stemmer cases. The integration tests build the real 14-document corpus, run the real MCP subprocess, and execute the full evaluation harness; there are no mocks around retrieval or protocol framing.
+The 219 tests include 38 canonical Porter stemmer cases and a bilingual-docs parity suite (`tests/test_docs_ar.py`). The integration tests build the real 14-document corpus, run the real MCP subprocess, and execute the full evaluation harness; there are no mocks around retrieval or protocol framing.
 
 ### Benchmark methodology
 
@@ -198,6 +202,27 @@ Nothing below exists today; it is future work, not a claimed feature.
 - HTTP/SSE MCP transport with authentication and authorization.
 - Larger and independently authored evaluation sets, including adversarial and paraphrase splits.
 - Query-time determinism verification in CI against a committed golden ranking hash.
+
+## Documentation
+
+The reference pages ship in two languages. The English pages live in `corpus/docs/` because they are also the demo corpus the index is built from; the Arabic pages mirror them one to one under `docs/ar/`. `tests/test_docs_ar.py` keeps the two trees in step, so a page cannot be translated once and then silently drift.
+
+| Topic | English | العربية |
+| --- | --- | --- |
+| Overview | [overview.md](corpus/docs/overview.md) | [نظرة عامة](docs/ar/overview.md) |
+| Chunking | [chunking.md](corpus/docs/chunking.md) | [التقطيع](docs/ar/chunking.md) |
+| BM25 | [bm25.md](corpus/docs/bm25.md) | [ترتيب BM25](docs/ar/bm25.md) |
+| Dense retrieval | [dense.md](corpus/docs/dense.md) | [الاسترجاع الكثيف](docs/ar/dense.md) |
+| Fusion | [fusion.md](corpus/docs/fusion.md) | [دمج الرُّتب](docs/ar/fusion.md) |
+| Answers and refusal | [answers.md](corpus/docs/answers.md) | [الإجابات والرفض](docs/ar/answers.md) |
+| Citations | [citations.md](corpus/docs/citations.md) | [الاقتباسات](docs/ar/citations.md) |
+| MCP server | [mcp.md](corpus/docs/mcp.md) | [خادم MCP](docs/ar/mcp.md) |
+| CLI and operations | [operations.md](corpus/docs/operations.md) | [التشغيل](docs/ar/operations.md) |
+| Evaluation | [evaluation.md](corpus/docs/evaluation.md) | [التقييم](docs/ar/evaluation.md) |
+| Security | [security.md](corpus/docs/security.md) | [الأمان](docs/ar/security.md) |
+| Index format | [index-format.md](corpus/docs/index-format.md) | [صيغة الفهرس](docs/ar/index-format.md) |
+| Limitations | [limitations.md](corpus/docs/limitations.md) | [القيود](docs/ar/limitations.md) |
+| Glossary | [glossary.md](corpus/docs/glossary.md) | [المصطلحات](docs/ar/glossary.md) |
 
 ## License
 
