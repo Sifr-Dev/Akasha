@@ -1,3 +1,5 @@
+<div dir="rtl" align="right">
+
 # Akasha
 
 <img src="assets/negative-mark.svg" alt="شعار Negative" width="56" align="left">
@@ -386,3 +388,5 @@ golden: 26 questions (20 answerable, 6 unanswerable); results -> eval/results.js
 ## الترخيص
 
 MIT. راجع [LICENSE](LICENSE).
+
+</div>
