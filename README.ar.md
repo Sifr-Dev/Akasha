@@ -163,7 +163,7 @@ $ uv run akasha eval --threshold 0.5 --top-k 5 --out eval/results.json
 
 ## البنية والتنفيذ
 
-```
+```text
 src/akasha/
   corpus.py   الترويسة الأمامية، مُعرّفات المستندات، التقطيع، تحميل المجموعة
   text.py     مُرمِّز ASCII، كلمات الإيقاف، مُجذِّع Porter المضمَّن، مطابقة الجذور
