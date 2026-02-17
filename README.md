@@ -1,14 +1,18 @@
 # Akasha
 
-<img src="assets/negative-mark.svg" alt="Negative" width="56" align="right">
-
-**English** · [العربية](README.ar.md)
-
-**Deterministic, citation-grounded retrieval over local Markdown and text, with a hybrid BM25 + hashed-dense ranker, extractive answers, and a stdio MCP server.**
-
 [![CI](https://github.com/Sifr-Dev/Akasha/actions/workflows/ci.yml/badge.svg)](https://github.com/Sifr-Dev/Akasha/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+**English** · [العربية](README.ar.md)
+
+Ask questions of your own Markdown and text files, and get answers that quote
+their sources. Akasha finds the relevant passages (BM25 plus a hashed-vector
+ranker, fused), extracts the answer sentences, checks every quote against the
+stored document, and refuses when the evidence is too weak. It never generates
+text and makes no model calls.
+
+Requires Python 3.12 or newer.
 
 ## What it is
 
@@ -25,20 +29,29 @@ The project's differentiators are structural rather than aspirational:
 
 ## Current capabilities
 
-- **Corpus ingest and chunking.** Markdown, `.markdown`, and plain text; simple front matter; paragraph/word-boundary-aware character windows with configurable overlap; stable chunk ids of the form `<doc_id>:<ordinal>:<start>-<end>`; exact half-open offsets. Implemented in `src/akasha/corpus.py`, covered by `tests/test_corpus.py`.
-- **BM25.** A direct Okapi implementation with configurable `k1`/`b`, positive Lucene IDF, Porter stemming, stopword removal, deduplicated query terms, and sorted-term accumulation. Implemented in `src/akasha/bm25.py`, covered by `tests/test_bm25.py`.
-- **Dense retrieval.** Signed BLAKE2b feature hashing into 2048 dimensions over word unigrams, word bigrams, and character 3–5-grams; L2-normalized sparse cosine. No pretrained model. Implemented in `src/akasha/dense.py`, covered by `tests/test_dense.py`.
-- **Hybrid fusion.** Reciprocal Rank Fusion with `k=60`, deduplication, optional weights, and chunk-id tie-breaks. Implemented in `src/akasha/fusion.py`, covered by `tests/test_fusion.py`.
-- **Metadata filters.** Source path or glob, all-tags matching, inclusive date ranges; filters compose with AND and can be combined with any retrieval mode. Implemented in `src/akasha/store.py`, covered by `tests/test_store.py`.
-- **Extractive answers.** Sentence/list-item candidates scored by IDF-weighted query coverage; at most two adjacent sentences of the same chunk; support score in `[0, 1]`; default threshold `0.5`. Implemented in `src/akasha/answer.py`, covered by `tests/test_answer.py`.
-- **Citation integrity.** A citation carries doc id, chunk id, source, title, character range, and exact quote. The answer is refused if the quote does not match both the stored document and the cited chunk. Covered by `tests/test_answer.py`.
-- **MCP server.** Stdio, newline-delimited JSON-RPC 2.0 with `initialize`, `tools/list`, `tools/call`, and `ping`; tools `akasha_search`, `akasha_read`, and `akasha_answer`; standard JSON-RPC error codes and `isError` tool results. Implemented in `src/akasha/mcp.py`, covered by `tests/test_mcp.py` including a subprocess session.
-- **Evaluation harness.** A 26-question golden set over the included corpus (20 answerable, 6 unanswerable), recall@1/3/5/10, MRR, citation precision/recall, refusal accuracy, p50/p95 latency, and BM25/dense/hybrid ablations. Implemented in `src/akasha/eval.py`, covered by `tests/test_eval.py`.
-- **CLI and persistence.** `index`, `search`, `ask`, `eval`, and `mcp` commands; a versioned JSON index written atomically. Implemented in `src/akasha/cli.py` and `src/akasha/store.py`, covered by `tests/test_cli.py`.
+- **Search and answer over local files.** Markdown and plain text, with optional front matter and filters by path, tags and date.
+- **Hybrid ranking.** Okapi BM25 and a hashed-vector retriever, combined with reciprocal rank fusion. No pretrained model.
+- **Answers you can check.** Each answer carries the document, character range and exact quote, re-read from the stored file before it is returned.
+- **Refuses instead of guessing.** Low evidence gives a machine-readable refusal reason.
+- **Same input, same output.** Stable ids and tie-breaks, and a byte-for-byte determinism check in the evaluation.
+- **MCP server.** Tools `akasha_search`, `akasha_read` and `akasha_answer` over stdio.
+- **Built-in evaluation.** 26 golden questions (20 answerable, 6 not) with recall, MRR, citation precision and refusal accuracy, and BM25 vs dense vs hybrid comparison.
+- **Commands.** `index`, `search`, `ask`, `eval`, `mcp`.
+
+## Install
+
+From source (with [uv](https://docs.astral.sh/uv/)):
+
+```sh
+git clone https://github.com/Sifr-Dev/Akasha.git
+cd Akasha
+uv sync --frozen
+```
+
+The command is `akasha`. It also runs as a stdio MCP server (`akasha mcp`) for
+tools that speak MCP.
 
 ## Quick start
-
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 
 ```console
 $ uv sync --frozen
@@ -105,8 +118,6 @@ Example tool call and response shape:
 
 ## Verification
 
-Run on this machine (AMD Ryzen 7 7435HS, 16 threads, Linux 7.3.4, Python 3.12.16) on 2025-01-06:
-
 ```console
 $ uv run ruff check src tests
 All checks passed!
@@ -131,7 +142,7 @@ The hybrid determinism check re-ran all 26 questions and reported `26/26` byte-i
 
 The 219 tests include 38 canonical Porter stemmer cases and a bilingual-docs parity suite (`tests/test_docs_ar.py`). The integration tests build the real 14-document corpus, run the real MCP subprocess, and execute the full evaluation harness; there are no mocks around retrieval or protocol framing.
 
-**How tests are counted.** `pytest` reports 219 items collected from 141 `test_` functions. The gap is `@pytest.mark.parametrize`: the three bilingual-docs checks run once per page (14 pages each), the retrieval-mode check runs once per mode (3), and the Porter table expands to 38 stemmer cases. Counting functions understates the suite; counting collected items is what CI and the command above report.
+**How tests are counted.** `pytest` reports 219 items collected from 141 `test_` functions. The gap is `@pytest.mark.parametrize`: the three bilingual-docs checks run once per page (14 pages each), the retrieval-mode check runs once per mode (3), and the Porter table expands to 38 stemmer cases.
 
 ### Benchmark methodology
 
@@ -192,17 +203,15 @@ Determinism rules:
 - **Protocol scope is small.** The MCP server implements the three tools and the lifecycle methods needed for a local client. It does not implement resources, prompts, sampling, subscriptions, or HTTP transport.
 - **No authentication.** The server is for local stdio clients that already have file access. There is no network transport, authorization model, or multi-tenant isolation.
 
-## Roadmap (NOT IMPLEMENTED)
+## What it does not do
 
-Nothing below exists today; it is future work, not a claimed feature.
-
-- Incremental index updates and document deletion with stable id invalidation.
-- A neural or learned sparse retriever behind the same deterministic interfaces.
-- A cross-encoder reranker with a separate, opt-in evaluation track.
+- Incremental index updates or document deletion.
+- A neural or learned sparse retriever.
+- A cross-encoder reranker.
 - Multi-document extractive synthesis with per-sentence citations.
 - Multilingual tokenization and stemming.
 - HTTP/SSE MCP transport with authentication and authorization.
-- Larger and independently authored evaluation sets, including adversarial and paraphrase splits.
+- Larger, independently authored evaluation sets, including adversarial and paraphrase splits.
 - Query-time determinism verification in CI against a committed golden ranking hash.
 
 ## Documentation
