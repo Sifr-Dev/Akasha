@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,6 +9,7 @@ description = "Deterministic, citation-grounded retrieval with hybrid BM25 + has
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Mohamed Salahy" }]
 keywords = ["retrieval", "rag", "bm25", "mcp", "citations"]
 classifiers = [
@@ -20,13 +21,18 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://github.com/Sifr-Dev/Akasha"
+Repository = "https://github.com/Sifr-Dev/Akasha"
+Issues = "https://github.com/Sifr-Dev/Akasha/issues"
+
 [project.scripts]
 akasha = "akasha.cli:main"
 
 [dependency-groups]
 dev = [
   "pytest>=9.0.2",
-  "ruff>=0.15.1",
+  "ruff>=0.15.9",
 ]
 
 [tool.setuptools.packages.find]
