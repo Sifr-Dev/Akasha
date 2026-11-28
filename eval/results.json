@@ -1,0 +1,769 @@
+{
+  "config": {
+    "bm25": {
+      "b": 0.75,
+      "k1": 1.2
+    },
+    "chunk_config": {
+      "overlap": 120,
+      "window": 640
+    },
+    "dense": {
+      "dimensions": 2048
+    },
+    "rrf_k": 60,
+    "threshold": 0.5,
+    "top_k": 5
+  },
+  "corpus": {
+    "characters": 16765,
+    "chunks": 38,
+    "documents": 14
+  },
+  "environment": {
+    "cpu_count": 16,
+    "cpu_model": "AMD Ryzen 7 7435HS",
+    "machine": "x86_64",
+    "platform": "Linux-7.3.4-zen2-2-zen-x86_64-with-glibc2.44",
+    "python": "3.12.16"
+  },
+  "generated_at": "2026-11-28T15:45:30+00:00",
+  "golden": {
+    "answerable": 20,
+    "evidence_spans": 20,
+    "path": "eval/golden.jsonl",
+    "questions": 26,
+    "unanswerable": 6
+  },
+  "schema": "akasha.eval.v1",
+  "variants": {
+    "bm25": {
+      "citations": {
+        "correct_citations": 20,
+        "covered_gold_spans": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total_citations": 20,
+        "total_gold_spans": 20
+      },
+      "latency": {
+        "mean_ms": 8.3338,
+        "p50_ms": 8.3411,
+        "p95_ms": 9.1236,
+        "samples": 26
+      },
+      "per_question": [
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q01",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q02",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q03",
+          "reason": null,
+          "status": "answered",
+          "support": 0.918078
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q04",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q05",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q06",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q07",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q08",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q09",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q10",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q11",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q12",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q13",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q14",
+          "reason": null,
+          "status": "answered",
+          "support": 0.583557
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q15",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q16",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q17",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q18",
+          "reason": null,
+          "status": "answered",
+          "support": 0.828086
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q19",
+          "reason": null,
+          "status": "answered",
+          "support": 0.853602
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q20",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u01",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.212754
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u02",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.281793
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u03",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.371201
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u04",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.095756
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u05",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.06175
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u06",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.227859
+        }
+      ],
+      "refusal": {
+        "accuracy": 1.0,
+        "correct": 26,
+        "gold_refusals": 6,
+        "predicted_refusals": 6,
+        "total": 26
+      },
+      "retrieval": {
+        "mrr": 1.0,
+        "questions": 20,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    },
+    "dense": {
+      "citations": {
+        "correct_citations": 20,
+        "covered_gold_spans": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total_citations": 20,
+        "total_gold_spans": 20
+      },
+      "latency": {
+        "mean_ms": 8.5572,
+        "p50_ms": 8.5716,
+        "p95_ms": 9.438,
+        "samples": 26
+      },
+      "per_question": [
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q01",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q02",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q03",
+          "reason": null,
+          "status": "answered",
+          "support": 0.918078
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q04",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q05",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q06",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q07",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q08",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q09",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q10",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q11",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q12",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q13",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q14",
+          "reason": null,
+          "status": "answered",
+          "support": 0.583557
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q15",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q16",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q17",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q18",
+          "reason": null,
+          "status": "answered",
+          "support": 0.828086
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q19",
+          "reason": null,
+          "status": "answered",
+          "support": 0.853602
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q20",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u01",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.212754
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u02",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.281793
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u03",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.19782
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u04",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.095756
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u05",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.06175
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u06",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.138759
+        }
+      ],
+      "refusal": {
+        "accuracy": 1.0,
+        "correct": 26,
+        "gold_refusals": 6,
+        "predicted_refusals": 6,
+        "total": 26
+      },
+      "retrieval": {
+        "mrr": 0.95,
+        "questions": 20,
+        "recall@1": 0.9,
+        "recall@10": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    },
+    "hybrid": {
+      "citations": {
+        "correct_citations": 20,
+        "covered_gold_spans": 20,
+        "precision": 1.0,
+        "recall": 1.0,
+        "total_citations": 20,
+        "total_gold_spans": 20
+      },
+      "determinism": {
+        "identical": 26,
+        "questions": 26,
+        "variant": "hybrid"
+      },
+      "latency": {
+        "mean_ms": 8.5692,
+        "p50_ms": 8.5193,
+        "p95_ms": 9.5523,
+        "samples": 26
+      },
+      "per_question": [
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q01",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q02",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q03",
+          "reason": null,
+          "status": "answered",
+          "support": 0.918078
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q04",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q05",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q06",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q07",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q08",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q09",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q10",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q11",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q12",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q13",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q14",
+          "reason": null,
+          "status": "answered",
+          "support": 0.583557
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q15",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q16",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q17",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q18",
+          "reason": null,
+          "status": "answered",
+          "support": 0.828086
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q19",
+          "reason": null,
+          "status": "answered",
+          "support": 0.853602
+        },
+        {
+          "answerable": true,
+          "citations": 1,
+          "id": "q20",
+          "reason": null,
+          "status": "answered",
+          "support": 1.0
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u01",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.212754
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u02",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.281793
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u03",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.371201
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u04",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.095756
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u05",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.06175
+        },
+        {
+          "answerable": false,
+          "citations": 0,
+          "id": "u06",
+          "reason": "below_support_threshold",
+          "status": "refused",
+          "support": 0.227859
+        }
+      ],
+      "refusal": {
+        "accuracy": 1.0,
+        "correct": 26,
+        "gold_refusals": 6,
+        "predicted_refusals": 6,
+        "total": 26
+      },
+      "retrieval": {
+        "mrr": 1.0,
+        "questions": 20,
+        "recall@1": 1.0,
+        "recall@10": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0
+      }
+    }
+  }
+}
