@@ -131,6 +131,8 @@ The hybrid determinism check re-ran all 26 questions and reported `26/26` byte-i
 
 The 219 tests include 38 canonical Porter stemmer cases and a bilingual-docs parity suite (`tests/test_docs_ar.py`). The integration tests build the real 14-document corpus, run the real MCP subprocess, and execute the full evaluation harness; there are no mocks around retrieval or protocol framing.
 
+**How tests are counted.** `pytest` reports 219 items collected from 141 `test_` functions. The gap is `@pytest.mark.parametrize`: the three bilingual-docs checks run once per page (14 pages each), the retrieval-mode check runs once per mode (3), and the Porter table expands to 38 stemmer cases. Counting functions understates the suite; counting collected items is what CI and the command above report.
+
 ### Benchmark methodology
 
 - **Hardware:** AMD Ryzen 7 7435HS, 16 logical CPUs, 15 GiB RAM, Linux 7.3.4-zen2, Python 3.12.16, single process, no GPU.
