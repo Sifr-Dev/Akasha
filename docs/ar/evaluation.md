@@ -3,12 +3,12 @@ title: منهجية التقييم
 tags: evaluation, metrics, ablations, arabic
 date: 2025-01-06
 lang: ar
-translation_of: corpus/docs/evaluation.md
+translation_of: docs/evaluation.md
 ---
 
 # منهجية التقييم
 
-[English](../../corpus/docs/evaluation.md) · **العربية**
+[English](../evaluation.md) · **العربية**
 
 المجموعة الذهبية ملف JSON مفصول بأسطر جديدة. يحمل كل سجل مُعرّفًا وسؤالًا
 وعلمًا للقابلية للإجابة ومُعرّفات المستندات ذات الصلة ونصوص أدلة حرفية. ويجب أن

@@ -3,12 +3,12 @@ title: خادم MCP
 tags: mcp, protocol, json-rpc, arabic
 date: 2025-01-06
 lang: ar
-translation_of: corpus/docs/mcp.md
+translation_of: docs/mcp.md
 ---
 
 # خادم MCP
 
-[English](../../corpus/docs/mcp.md) · **العربية**
+[English](../mcp.md) · **العربية**
 
 يخدم `akasha mcp` بروتوكول Model Context Protocol عبر المدخل والمخرج القياسيين
 باستخدام JSON-RPC 2.0 مفصول بأسطر جديدة. ينفّذ `initialize` و`tools/list`
