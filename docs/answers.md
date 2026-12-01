@@ -11,10 +11,10 @@ rewrites, summarizes, or generates prose. Candidate spans are sentences and list
 items split on newlines and terminal punctuation, with offsets preserved.
 
 Each candidate is scored by weighted coverage of the query's content terms,
-coverage breadth, and the retrieval rank of its chunk. Query terms are weighted
-by corpus IDF, so matching a rare term counts more than matching a common one.
-Stopwords are removed from both the support calculation and the retrievers'
-token streams.
+coverage breadth, the retrieval rank of its chunk, and whether a query term
+appears in its opening words. Query terms are weighted by corpus IDF, so matching
+a rare term counts more than matching a common one. Stopwords are removed from
+both the support calculation and the retrievers' token streams.
 
 Support matching accepts a conservative prefix equivalence: a query stem and a
 token stem match when the shorter stem is at least six characters and prefixes
