@@ -186,9 +186,9 @@ $ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
 $ uv run akasha eval
 variant   R@1     R@3     R@5     R@10    MRR     cit-P   cit-R   refusal  p50ms   p95ms
 --------  ------  ------  ------  ------  ------  ------  ------  -------  ------
-bm25      0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      5.38    6.30
-dense     0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      5.67    7.54
-hybrid    0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      6.11    6.82
+bm25      0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      8.55   10.82
+dense     0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      9.08   11.03
+hybrid    0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      9.35   11.54
 
 golden: 26 questions (20 answerable, 6 unanswerable); results -> eval/results.json
 ```
@@ -232,7 +232,7 @@ $ uv run mypy
 Success: no issues found in 13 source files
 
 $ uv run pytest -q
-223 passed in 5.86s
+223 passed in 5.27s
 ```
 
 العناصر الـ223 تأتي من 142 دالة `test_`. والفارق سببه التوسيع الوسيطي: اختبارات
