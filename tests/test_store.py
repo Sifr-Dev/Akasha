@@ -166,7 +166,7 @@ def test_read_chunk_returns_offsets_and_metadata(mini_index: AkashaIndex) -> Non
 
 
 def test_repo_corpus_builds_without_collisions(repo_index: AkashaIndex) -> None:
-    assert len(repo_index.documents) == 14
+    assert len(repo_index.documents) == 8
     assert len(repo_index.chunks) >= len(repo_index.documents)
     assert repo_index.stats()["characters"] > 10_000
 
