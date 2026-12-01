@@ -1,11 +1,10 @@
 """Parity between the English reference docs and their Arabic mirror.
 
-The English pages live in ``corpus/docs`` because they double as the demo
-corpus. The Arabic translations live in ``docs/ar`` so that translating them
-cannot change chunk ids, offsets, or the evaluation baseline. These tests keep
-the two trees in step: one Arabic page per English page, matching front matter,
-identical fenced code blocks, and every English inline code span carried over
-verbatim.
+The English reference pages live in ``docs`` and the Arabic translations live in
+``docs/ar``. The demo corpus lives in ``corpus`` and is not part of the
+documentation tree. These tests keep the two documentation trees in step: one
+Arabic page per English page, matching front matter, identical fenced code
+blocks, and every English inline code span carried over verbatim.
 """
 
 from __future__ import annotations
@@ -18,7 +17,7 @@ import pytest
 from akasha.corpus import parse_front_matter
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGLISH_DIR = ROOT / "corpus" / "docs"
+ENGLISH_DIR = ROOT / "docs"
 ARABIC_DIR = ROOT / "docs" / "ar"
 
 INLINE_CODE = re.compile(r"`([^`\n]+)`")
@@ -60,10 +59,10 @@ def test_arabic_mirror_has_one_page_per_english_page() -> None:
     )
 
 
-def test_arabic_pages_are_outside_the_indexed_corpus() -> None:
+def test_reference_pages_are_outside_the_indexed_corpus() -> None:
     corpus_files = {path.name for path in (ROOT / "corpus").rglob("*.md")}
-    assert corpus_files == {path.name for path in english_pages()}
-    assert not any("docs/ar" in path.as_posix() for path in (ROOT / "corpus").rglob("*.md"))
+    assert corpus_files == {path.name for path in (ROOT / "corpus" / "handbook").glob("*.md")}
+    assert not any("docs/" in path.as_posix() for path in (ROOT / "corpus").rglob("*.md"))
 
 
 @pytest.mark.parametrize("page", english_pages(), ids=lambda path: path.name)
@@ -73,7 +72,7 @@ def test_arabic_page_mirrors_english_front_matter(page: Path) -> None:
     arabic_fields, arabic_body = parse_front_matter(mirror.read_text(encoding="utf-8"))
 
     assert arabic_fields["lang"] == "ar"
-    assert arabic_fields["translation_of"] == f"corpus/docs/{page.name}"
+    assert arabic_fields["translation_of"] == f"docs/{page.name}"
     assert arabic_fields["date"] == english_fields["date"]
     assert arabic_fields["title"] != english_fields["title"]
     assert ARABIC_CHAR.search(arabic_fields["title"]), "the title should be in Arabic"
@@ -93,7 +92,7 @@ def test_arabic_page_preserves_code_and_links_english_source(page: Path) -> None
     missing = sorted(set(INLINE_CODE.findall(english_text)) - set(INLINE_CODE.findall(arabic_text)))
     assert missing == [], f"inline code spans dropped in translation: {missing}"
 
-    assert f"[English](../../corpus/docs/{page.name})" in arabic_text
+    assert f"[English](../{page.name})" in arabic_text
     assert "**العربية**" in arabic_text
 
 

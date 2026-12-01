@@ -3,12 +3,12 @@ title: دمج الرُّتب التبادلي
 tags: retrieval, fusion, rrf, arabic
 date: 2025-01-06
 lang: ar
-translation_of: corpus/docs/fusion.md
+translation_of: docs/fusion.md
 ---
 
 # دمج الرُّتب التبادلي
 
-[English](../../corpus/docs/fusion.md) · **العربية**
+[English](../fusion.md) · **العربية**
 
 يجمع البحث الهجين ترتيب BM25 والترتيب الكثيف عبر دمج الرُّتب التبادلي. الثابت
 `k` لدمج الرُّتب التبادلي قيمته الافتراضية 60. تساهم كل قائمة بـ `1 / (k + rank)`
