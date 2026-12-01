@@ -15,10 +15,10 @@ from pathlib import Path
 from typing import Any
 
 from .answer import DEFAULT_SUPPORT_THRESHOLD, answer_question
-from .store import AkashaIndex
+from .store import AkashaIndex, SearchMode
 from .types import AnswerResult
 
-VARIANTS = ("bm25", "dense", "hybrid")
+VARIANTS: tuple[SearchMode, ...] = ("bm25", "dense", "hybrid")
 RECALL_CUTOFFS = (1, 3, 5, 10)
 
 
@@ -170,7 +170,7 @@ def _run_variant(
     index: AkashaIndex,
     records: Sequence[dict[str, Any]],
     resolved: dict[str, list[dict[str, Any]]],
-    variant: str,
+    variant: SearchMode,
     threshold: float,
     top_k: int,
 ) -> dict[str, Any]:
@@ -271,7 +271,7 @@ def _run_variant(
 def _determinism_check(
     index: AkashaIndex,
     records: Sequence[dict[str, Any]],
-    variant: str,
+    variant: SearchMode,
     threshold: float,
     top_k: int,
     first_pass: dict[str, AnswerResult],

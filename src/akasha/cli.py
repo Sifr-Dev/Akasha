@@ -164,7 +164,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         index = _load(args.index)
         hits = index.search(
             args.query,
-            mode=args.mode,  # type: ignore[arg-type]
+            mode=args.mode,
             top_k=args.top_k,
             filters=_filters(args),
         )
@@ -185,7 +185,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = answer_question(
             index,
             args.query,
-            mode=args.mode,  # type: ignore[arg-type]
+            mode=args.mode,
             top_k=args.top_k,
             threshold=args.threshold,
             filters=_filters(args),

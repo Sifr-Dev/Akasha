@@ -130,6 +130,23 @@ def test_split_sentence_offsets_are_exact() -> None:
         assert quote == text[start - 100 : end - 100]
 
 
+def test_answer_prefers_a_candidate_with_a_query_term_in_its_opening_words(
+    document_factory,
+) -> None:
+    index = AkashaIndex.build(
+        [
+            document_factory(
+                "tiers",
+                "# Tiers\n\nA cold tier lives in object storage. "
+                "The object storage holds the cold tier.\n",
+            )
+        ]
+    )
+    result = answer_question(index, "cold tier object storage")
+    assert result.status == "answered"
+    assert result.answer == "A cold tier lives in object storage."
+
+
 def test_answer_respects_mode(mini_index: AkashaIndex) -> None:
     for mode in ("bm25", "dense", "hybrid"):
         result = answer_question(mini_index, POSITIVE, mode=mode)
