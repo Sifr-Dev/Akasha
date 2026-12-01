@@ -195,7 +195,7 @@ Determinism rules:
 - **Hashed dense retrieval is not semantic.** It matches vocabulary, subwords, and bigrams; it cannot equate “car” and “automobile”. Hash collisions add noise and fixed 2048 dimensions will saturate on larger corpora.
 - **The answer is extractive.** At most two adjacent sentences from one chunk. It cannot synthesize across documents, perform arithmetic, or resolve pronouns. Multi-hop questions are refused.
 - **Support is a heuristic.** It is IDF-weighted query-term coverage, not a probability or a calibrated model confidence. The threshold is a fixed global `0.5` and is not tuned per corpus.
-- **The golden set is small and self-authored.** Corpus and questions were written together. The observed 1.000 scores should be read as a regression baseline; they say nothing about open-domain QA.
+- **The golden set is small and self-authored.** Corpus and questions were written together. The 1.000 scores should be read as a regression baseline; they say nothing about open-domain QA.
 - **Chunking is character-based.** Windows prefer paragraph and word boundaries but can still split code blocks, tables, or very long sentences.
 - **English-specific analysis.** The Porter stemmer and the ASCII token pattern are English-oriented. Non-English text will tokenize partially and retrieve poorly.
 - **Latency is tiny-corpus latency.** These numbers describe a 38-chunk in-memory index on one laptop, not a network service or a million-document corpus.
