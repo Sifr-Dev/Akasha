@@ -12,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import itertools
 import math
-from collections import Counter
+from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -40,9 +40,9 @@ class HashedEmbedder:
             raise ValueError("dimensions must be >= 64")
         self.dimensions = dimensions
 
-    def features(self, text: str) -> Counter[str]:
+    def features(self, text: str) -> dict[str, float]:
         words = index_tokens(text)
-        features: Counter[str] = Counter()
+        features: defaultdict[str, float] = defaultdict(float)
         for word in words:
             features[f"w:{word}"] += 1.0
         for left, right in itertools.pairwise(words):
@@ -54,7 +54,7 @@ class HashedEmbedder:
             for width in (3, 4, 5):
                 for index in range(len(padded) - width + 1):
                     features[f"c:{padded[index : index + width]}"] += 0.35
-        return features
+        return dict(features)
 
     def embed(self, text: str) -> dict[int, float]:
         vector: dict[int, float] = {}

@@ -31,8 +31,9 @@ akasha = "akasha.cli:main"
 
 [dependency-groups]
 dev = [
-  "pytest>=9.1.1",
-  "ruff>=0.16.1",
+  "mypy>=1.15,<2",
+  "pytest>=8.3,<10",
+  "ruff>=0.9,<1",
 ]
 
 [tool.setuptools.packages.find]
@@ -41,6 +42,12 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+warn_unused_ignores = true
+no_implicit_optional = true
 
 [tool.ruff]
 line-length = 100
