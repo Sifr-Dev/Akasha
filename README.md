@@ -6,41 +6,63 @@
 
 **English** · [العربية](README.ar.md)
 
-Ask questions of your own Markdown and text files, and get answers that quote
-their sources. Akasha finds the relevant passages (BM25 plus a hashed-vector
-ranker, fused), extracts the answer sentences, checks every quote against the
-stored document, and refuses when the evidence is too weak. It never generates
-text and makes no model calls.
+<img src="assets/lockup.svg" alt="Sifr" width="360">
+
+Ask questions of your own Markdown and text files, and get answers that quote the
+exact source span. Akasha finds passages with Okapi BM25 and a hashed-vector
+ranker, fuses the two rankings, extracts answer sentences, checks every quote
+against the stored document, and refuses when the evidence is too weak. It never
+generates text and makes no model calls.
 
 Requires Python 3.12 or newer.
 
 ## What it is
 
-Akasha is a retrieval kernel for question answering over a small, trusted corpus. It indexes documents into offset-exact chunks, ranks them with Okapi BM25 and a deterministic hashed-dense retriever, fuses the two rankings with reciprocal rank fusion, and returns a verbatim source span with exact citations.
+Akasha is a retrieval kernel for question answering over a small, trusted
+corpus. It indexes documents into offset-exact chunks, ranks them with BM25 and a
+deterministic hashed-dense retriever, fuses the rankings with reciprocal rank
+fusion, and returns a verbatim source span with an exact citation.
 
-It is not a chat system or an agent framework. Answers are extracted, never generated: if the evidence coverage is too low, Akasha refuses with a machine-readable reason instead of writing plausible prose. There are no model calls, API keys, or network requests at query time, and the runtime has no dependencies outside the Python standard library.
+It is not a chat system or an agent framework. A query either produces a quote
+that exists in a stored document at a stated character range, or it produces a
+refusal with a machine-readable reason. There are no model calls, API keys, or
+network requests at query time, and the runtime has no dependencies outside the
+Python standard library.
 
-The project's differentiators are structural rather than aspirational:
+The structural properties are the point:
 
-- **Reproducible:** stable chunk ids, sorted-term scoring, content-derived tie-breaks, and a byte-for-byte determinism check in the evaluation harness.
-- **Fail-closed:** refusal is a first-class outcome with an auditable reason code.
-- **Auditable citations:** every citation is re-read from the stored document and compared character for character before an answer is returned.
-- **Tested protocol:** the MCP surface is exercised in-process and over a real subprocess stdio round trip, without an SDK.
+- **Reproducible.** Stable chunk ids, sorted-term scoring, content-derived
+  tie-breaks, and a byte-for-byte determinism check in the evaluation.
+- **Fail-closed.** Refusal is a first-class outcome with an auditable reason
+  code, not an error string.
+- **Auditable citations.** Every quote is re-read from the stored document and
+  compared character for character before an answer is returned.
+- **Tested protocol.** The MCP surface is exercised in-process and over a real
+  subprocess stdio round trip, without an SDK.
 
-## Current capabilities
+## What it refuses to do, and why that is the point
 
-- **Search and answer over local files.** Markdown and plain text, with optional front matter and filters by path, tags and date.
-- **Hybrid ranking.** Okapi BM25 and a hashed-vector retriever, combined with reciprocal rank fusion. No pretrained model.
-- **Answers you can check.** Each answer carries the document, character range and exact quote, re-read from the stored file before it is returned.
-- **Refuses instead of guessing.** Low evidence gives a machine-readable refusal reason.
-- **Same input, same output.** Stable ids and tie-breaks, and a byte-for-byte determinism check in the evaluation.
-- **MCP server.** Tools `akasha_search`, `akasha_read` and `akasha_answer` over stdio.
-- **Built-in evaluation.** 26 golden questions (20 answerable, 6 not) with recall, MRR, citation precision and refusal accuracy, and BM25 vs dense vs hybrid comparison.
-- **Commands.** `index`, `search`, `ask`, `eval`, `mcp`.
+Akasha does not answer when it cannot show its work.
+
+- It does not generate prose. An answer is a copied span, at most two adjacent
+  sentences from one chunk. It cannot paraphrase, summarise, or fill a gap with
+  plausible words.
+- It does not call a model. There is no embedding API, no inference server, no
+  GPU path, and no weights to download. The dense retriever is feature hashing.
+- It does not answer on weak evidence. When IDF-weighted query coverage falls
+  below the threshold, the result is a refusal with a reason, an empty answer,
+  and no citation. The CLI can exit three so a caller can branch on refusal.
+- It does not synthesise across documents, do arithmetic, resolve a pronoun, or
+  chain two facts. Those questions are refused rather than answered badly.
+- It does not expose a network service. The MCP server is stdio only, for a local
+  client that already has file access.
+
+A quote you can check is worth more than fluent prose you cannot. That trade is
+the product. If a corpus cannot support a verbatim answer, Akasha says so.
 
 ## Install
 
-From source (with [uv](https://docs.astral.sh/uv/)):
+From source with [uv](https://docs.astral.sh/uv/):
 
 ```sh
 git clone https://github.com/Sifr-Dev/Akasha.git
@@ -48,41 +70,56 @@ cd Akasha
 uv sync --frozen
 ```
 
-The command is `akasha`. It also runs as a stdio MCP server (`akasha mcp`) for
-tools that speak MCP.
+Akasha is not published as a package. The command is `akasha`, and `uv run`
+exposes it inside the checkout. It also runs as a stdio MCP server with
+`akasha mcp`.
 
 ## Quick start
+
+The committed demo corpus is `corpus/handbook`, a short operations handbook for
+a fictional telemetry platform. Every command below was run in this repository.
 
 ```console
 $ uv sync --frozen
 $ uv run akasha index --corpus corpus
-indexed 14 documents / 38 chunks / 16765 chars -> .akasha/index.json
+indexed 8 documents / 31 chunks / 12097 chars -> .akasha/index.json
 
-$ uv run akasha search "reciprocal rank fusion" -k 3
-$ uv run akasha ask "What is the reciprocal rank fusion constant k?"
-ANSWER (support 1.000 ≥ 0.500)
-The reciprocal rank fusion constant k is 60 by default.
+$ uv run akasha ask "What percentage of gateways is updated during the canary stage?"
+ANSWER (support 0.849 ≥ 0.500)
+A release rolls out in a canary stage to 10 percent of gateways for 15 minutes
+before the remaining gateways are updated.
 
-CITATION docs/fusion.md [118:173]  doc=docs-fusion chunk=docs-fusion:0000:000001-000619
+CITATION handbook/operations.md [685:806]  doc=handbook-operations chunk=handbook-operations:0001:000490-001030
 ```
 
-Refusal is a normal outcome and has its own exit code when requested:
+A question outside the corpus is refused, and the refusal is a normal outcome:
 
 ```console
-$ uv run akasha ask "How do I configure Akasha to use OpenAI embeddings?"
-REFUSED (below_support_threshold) support=0.213
-$ uv run akasha ask "How do I configure Akasha to use OpenAI embeddings?" --fail-on-refusal
+$ uv run akasha ask "How do I configure Meridian to use OpenAI embeddings?"
+REFUSED (below_support_threshold) support=0.177
+best candidate covers 1/5 query terms with support 0.177 < 0.500
+
+$ uv run akasha ask "How do I configure Meridian to use OpenAI embeddings?" --fail-on-refusal
+REFUSED (below_support_threshold) support=0.177
+best candidate covers 1/5 query terms with support 0.177 < 0.500
 $ echo $?
 3
 ```
 
-Run the offline evaluation and write `eval/results.json`:
+Search returns ranked chunks without answer assembly:
+
+```console
+$ uv run akasha search "retention window" -k 2
+query: retention window  mode: hybrid  hits: 2
+```
+
+Rebuild the evaluation and write `eval/results.json`:
 
 ```console
 $ uv run akasha eval
 ```
 
-Start the MCP server on stdin/stdout:
+Start the MCP server on stdin and stdout:
 
 ```console
 $ uv run akasha mcp --index .akasha/index.json
@@ -104,17 +141,91 @@ The three MCP tools accept JSON arguments:
 | `akasha_read` | exactly one of `chunk_id` or `doc_id`, plus optional `start`, `end`, `max_chars` |
 | `akasha_answer` | `query`, optional `top_k`, `threshold`, `mode`, `filters` |
 
-Example tool call and response shape:
+`filters` accepts `source`, `tags`, `date_from`, and `date_to`. Source supports
+exact relative paths and shell globs; tags require every listed tag; dates are
+inclusive `YYYY-MM-DD` and exclude undated documents.
 
-```json
-{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"akasha_search","arguments":{"query":"RRF constant","top_k":1}}}
+## How retrieval works
+
+1. **Chunk.** Each document is cut into windows of 640 characters with 120
+   characters of overlap. The cutter looks back for a paragraph break, then a
+   line break, then a space, so most chunks end on a word boundary. Every chunk
+   records its absolute character offsets in the document body.
+2. **BM25.** Okapi BM25 scores a chunk from term frequency, inverse document
+   frequency, and length normalisation. Rare terms count more, repeated terms
+   saturate, and long chunks are penalised. The defaults are k1 = 1.2 and
+   b = 0.75. Ties break on chunk id.
+3. **Hashed dense.** The second ranker projects word unigrams (weight 1.0),
+   adjacent word bigrams (0.5), and character 3-grams, 4-grams, and 5-grams
+   (0.35) into 2048 dimensions with signed BLAKE2b hashing. Vectors are L2
+   normalised and compared by cosine. It captures vocabulary and subword overlap
+   with different weighting from BM25. It is not a semantic model: it cannot
+   equate "car" and "automobile".
+4. **Fuse.** Reciprocal rank fusion sums 1 / (60 + rank) across the two lists.
+   Only rank matters, so the raw BM25 and cosine scores never need calibration.
+   Ties break on chunk id.
+5. **Extract.** Retrieved chunks are split into sentence spans. Each span is
+   scored by IDF-weighted query coverage, coverage breadth, retrieval rank, and
+   whether a query term appears in its opening words. The winner may absorb one
+   adjacent sentence when that sentence adds a new query term.
+6. **Verify.** The selected span is located in the stored document body, checked
+   against the stored chunk, and checked for a non-empty quote and a range inside
+   the chunk. Any mismatch becomes a `citation_verification_failed` refusal.
+
+Support is the IDF-weighted fraction of distinct query terms present in the
+final quote. It is not a probability. The default threshold is 0.5.
+
+Determinism is enforced, not assumed. Chunk ids come from path, ordinal, and
+offsets. BM25 accumulates in sorted term order. Dense features are sorted before
+hashing. Every tie-breaks on chunk id or source position. No randomness, clock,
+locale, or network input enters a ranking or an answer.
+
+## Measured retrieval quality
+
+The corpus is committed at `corpus/handbook`: 8 Markdown documents, 31 chunks,
+12,097 characters. The golden set at `eval/golden.jsonl` has 26 questions: 20
+answerable with 20 verbatim gold spans, and 6 unanswerable near-domain
+questions. `eval/results.json` records every run with its environment and
+configuration.
+
+```console
+$ uv run akasha eval
+variant   R@1     R@3     R@5     R@10    MRR     cit-P   cit-R   refusal  p50ms   p95ms
+--------  ------  ------  ------  ------  ------  ------  ------  -------  ------
+bm25      0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      5.38    6.30
+dense     0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      5.67    7.54
+hybrid    0.950   1.000   1.000   1.000   0.975   1.000   1.000   1.000      6.11    6.82
+
+golden: 26 questions (20 answerable, 6 unanswerable); results -> eval/results.json
 ```
 
-```json
-{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{...}"}],"structuredContent":{"query":"RRF constant","mode":"hybrid","count":1,"results":[...]},"isError":false}}
-```
+Reading the table:
 
-`filters` accepts `source`, `tags`, `date_from`, and `date_to`. Source supports exact relative paths and shell globs; tags require every listed tag; dates are inclusive `YYYY-MM-DD` and exclude undated documents.
+- **Retrieval** is document-level recall at k and MRR over the 20 answerable
+  questions, using the top 10 chunks of each variant.
+- **Citation precision** is the fraction of produced citations that overlap a
+  gold evidence span. **Citation recall** is the fraction of gold spans covered
+  by a citation. The answer pipeline uses the top 5 chunks.
+- **Refusal accuracy** is over all 26 questions. A gold refusal is an
+  unanswerable question; a predicted refusal is an empty answer with a reason.
+- **Latency** is wall-clock time for retrieval plus answer assembly, measured
+  after one untimed warm-up pass per variant, over 26 samples per variant.
+  p50 and p95 use the nearest-rank percentile.
+- **Determinism** re-runs the hybrid variant for every question and compares the
+  complete serialized answer object. The run reported 26 of 26 byte-identical.
+
+The 0.950 R@1 is one question, "What is a cold tier?". The retrieval layer ranks
+the storage page first because that page also uses the phrase, and the glossary
+second; the answer itself comes from the glossary and its citation is correct.
+
+All three variants produce the same document ranking on this corpus. The corpus
+is small and the questions use vocabulary from the evidence sentence, so the
+table is a regression baseline, not evidence that fusion beats BM25 in general.
+The fused path is kept because it is the production path and its cost is small,
+not because this corpus proves a gain.
+
+Environment for the recorded run: AMD Ryzen 7 7435HS, 16 logical CPUs,
+Linux 7.3.6-zen1, Python 3.12.16, single process, no GPU.
 
 ## Verification
 
@@ -123,118 +234,51 @@ $ uv run ruff check src tests
 All checks passed!
 
 $ uv run ruff format --check src tests
-24 files already formatted
+25 files already formatted
+
+$ uv run mypy
+Success: no issues found in 13 source files
 
 $ uv run pytest -q
-219 passed in 4.07s
-
-$ uv run akasha eval
-variant   R@1     R@3     R@5     R@10    MRR     cit-P   cit-R   refusal  p50ms   p95ms
---------  ------  ------  ------  ------  ------  ------  ------  -------  ------  ------
-bm25      1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000      8.34    9.12
-dense     0.900   1.000   1.000   1.000   0.950   1.000   1.000   1.000      8.57    9.44
-hybrid    1.000   1.000   1.000   1.000   1.000   1.000   1.000   1.000      8.52    9.55
-
-golden: 26 questions (20 answerable, 6 unanswerable); results -> eval/results.json
+223 passed in 5.86s
 ```
 
-The hybrid determinism check re-ran all 26 questions and reported `26/26` byte-identical serialized answer objects.
+The 223 items come from 142 `test_` functions. The gap is parametrization: the
+bilingual-docs checks run once per page (15 pages each), the retrieval-mode check
+runs once per mode (3), and the Porter table expands to 38 stemmer cases.
 
-The 219 tests include 38 canonical Porter stemmer cases and a bilingual-docs parity suite (`tests/test_docs_ar.py`). The integration tests build the real 14-document corpus, run the real MCP subprocess, and execute the full evaluation harness; there are no mocks around retrieval or protocol framing.
+The tests build the real corpus, run the real MCP subprocess, and execute the
+full evaluation harness. There are no mocks around retrieval or protocol
+framing. Refusal is tested as a normal result, including the
+`citation_verification_failed` path where a document is mutated after indexing
+and the answer must become a refusal. CI runs the suite on Python 3.12 and 3.13.
 
-**How tests are counted.** `pytest` reports 219 items collected from 141 `test_` functions. The gap is `@pytest.mark.parametrize`: the three bilingual-docs checks run once per page (14 pages each), the retrieval-mode check runs once per mode (3), and the Porter table expands to 38 stemmer cases.
-
-### Benchmark methodology
-
-- **Hardware:** AMD Ryzen 7 7435HS, 16 logical CPUs, 15 GiB RAM, Linux 7.3.4-zen2, Python 3.12.16, single process, no GPU.
-- **Corpus:** 14 Markdown documents, 38 chunks, 16,765 characters. Default chunk window 640 characters, overlap 120.
-- **Questions:** 26 total: 20 answerable with 20 verbatim gold evidence spans, and 6 unanswerable near-domain questions. The golden set is `eval/golden.jsonl`.
-- **Retrieval metrics:** document-level recall@k and MRR over the 20 answerable questions, using the top 10 chunks from each variant.
-- **Answer metrics:** the answer pipeline uses top 5 chunks; citation precision is the fraction of produced citations overlapping a gold span, and citation recall is the fraction of gold spans covered by a citation.
-- **Refusal accuracy:** over all 26 questions. A gold-refusal is an unanswerable question; a predicted refusal is an empty answer with a reason code.
-- **Latency:** wall-clock time per question for retrieval plus answer assembly, measured after one untimed warm-up pass per variant, over 26 timed samples per variant. p50/p95 use the nearest-rank percentile. `eval/results.json` records the environment and configuration for every run.
-- **Ablations:** the same pipeline with `mode=bm25`, `mode=dense`, and `mode=hybrid`; chunking, threshold, and corpus are held constant.
-- **Determinism:** the hybrid variant is run a second time for every question and the complete serialized answer object is compared.
-
-### Reading the numbers
-
-The scores are saturated on this set: both retrievers already find the correct document in the top five, and the questions use vocabulary that appears in the gold sentence. That makes the table a regression baseline, not evidence of open-domain superiority. The meaningful differences are structural: exact citation verification, refusal reason codes, byte-identical reruns, and a protocol-level MCP test suite. Dense-only retrieval drops one first-place result (`R@1 0.900`) while hybrid recovers it, which is the expected effect of fusion on this corpus.
-
-## Architecture
-
-```
-src/akasha/
-  corpus.py   front matter, document ids, chunker, corpus loading
-  text.py     ASCII tokenizer, stopwords, vendored Porter stemmer, stem matching
-  bm25.py     BM25 index, scoring, serialization
-  dense.py    signed feature hashing, cosine index, serialization
-  fusion.py   reciprocal rank fusion
-  store.py    index build/load/save, filters, search, read operations
-  answer.py   sentence spans, support scoring, citations, fail-closed refusal
-  mcp.py      JSON-RPC 2.0 stdio server and tool schemas
-  eval.py     golden loading, metrics, ablations, latency, determinism
-  cli.py      argument parsing and human/JSON output
-  types.py    immutable payload dataclasses
-```
-
-Request path: `load_corpus` → `chunk_corpus` → `BM25Index` + `DenseIndex` → `reciprocal_rank_fusion` → `answer_question` → verified `Citation`.
-
-Index artifact: a single JSON file (`akasha.index.v1`) containing document bodies, chunk ranges, BM25 term frequencies and IDF, and dense vectors. It is written through a temporary file and `os.replace`, so a crashed write does not leave a partial index. The index contains full corpus text and should be protected like the corpus itself.
-
-Determinism rules:
-
-- chunk ids are derived from source path, ordinal, and character offsets;
-- BM25 accumulates in sorted term order and breaks ties on chunk id;
-- dense features are sorted before hashing and BLAKE2b is fixed;
-- RRF breaks ties on chunk id;
-- answer selection breaks ties on source position and chunk id;
-- no randomness, wall-clock time, locale, hash seed, or network input enters a ranking or an answer.
-
-## Limitations
-
-- **Hashed dense retrieval is not semantic.** It matches vocabulary, subwords, and bigrams; it cannot equate “car” and “automobile”. Hash collisions add noise and fixed 2048 dimensions will saturate on larger corpora.
-- **The answer is extractive.** At most two adjacent sentences from one chunk. It cannot synthesize across documents, perform arithmetic, or resolve pronouns. Multi-hop questions are refused.
-- **Support is a heuristic.** It is IDF-weighted query-term coverage, not a probability or a calibrated model confidence. The threshold is a fixed global `0.5` and is not tuned per corpus.
-- **The golden set is small and self-authored.** Corpus and questions were written together. The 1.000 scores should be read as a regression baseline; they say nothing about open-domain QA.
-- **Chunking is character-based.** Windows prefer paragraph and word boundaries but can still split code blocks, tables, or very long sentences.
-- **English-specific analysis.** The Porter stemmer and the ASCII token pattern are English-oriented. Non-English text will tokenize partially and retrieve poorly.
-- **Latency is tiny-corpus latency.** These numbers describe a 38-chunk in-memory index on one laptop, not a network service or a million-document corpus.
-- **Full rebuild only.** There is no incremental indexing or deletion. Re-run `akasha index` after corpus changes.
-- **Protocol scope is small.** The MCP server implements the three tools and the lifecycle methods needed for a local client. It does not implement resources, prompts, sampling, subscriptions, or HTTP transport.
-- **No authentication.** The server is for local stdio clients that already have file access. There is no network transport, authorization model, or multi-tenant isolation.
-
-## What it does not do
-
-- Incremental index updates or document deletion.
-- A neural or learned sparse retriever.
-- A cross-encoder reranker.
-- Multi-document extractive synthesis with per-sentence citations.
-- Multilingual tokenization and stemming.
-- HTTP/SSE MCP transport with authentication and authorization.
-- Larger, independently authored evaluation sets, including adversarial and paraphrase splits.
-- Query-time determinism verification in CI against a committed golden ranking hash.
+More detail is in [Verification](docs/verification.md).
 
 ## Documentation
 
-The reference pages ship in two languages. The English pages live in `corpus/docs/` because they are also the demo corpus the index is built from; the Arabic pages mirror them one to one under `docs/ar/`. `tests/test_docs_ar.py` keeps the two trees in step, so a page cannot be translated once and then silently drift.
+The reference pages ship in English and Arabic. The demo corpus is separate, in
+`corpus/handbook`, so editing documentation cannot move evaluation offsets or
+change the golden baseline.
 
 | Topic | English | العربية |
 | --- | --- | --- |
-| Overview | [overview.md](corpus/docs/overview.md) | [نظرة عامة](docs/ar/overview.md) |
-| Chunking | [chunking.md](corpus/docs/chunking.md) | [التقطيع](docs/ar/chunking.md) |
-| BM25 | [bm25.md](corpus/docs/bm25.md) | [ترتيب BM25](docs/ar/bm25.md) |
-| Dense retrieval | [dense.md](corpus/docs/dense.md) | [الاسترجاع الكثيف](docs/ar/dense.md) |
-| Fusion | [fusion.md](corpus/docs/fusion.md) | [دمج الرُّتب](docs/ar/fusion.md) |
-| Answers and refusal | [answers.md](corpus/docs/answers.md) | [الإجابات والرفض](docs/ar/answers.md) |
-| Citations | [citations.md](corpus/docs/citations.md) | [الاقتباسات](docs/ar/citations.md) |
-| MCP server | [mcp.md](corpus/docs/mcp.md) | [خادم MCP](docs/ar/mcp.md) |
-| CLI and operations | [operations.md](corpus/docs/operations.md) | [التشغيل](docs/ar/operations.md) |
-| Evaluation | [evaluation.md](corpus/docs/evaluation.md) | [التقييم](docs/ar/evaluation.md) |
-| Security | [security.md](corpus/docs/security.md) | [الأمان](docs/ar/security.md) |
-| Index format | [index-format.md](corpus/docs/index-format.md) | [صيغة الفهرس](docs/ar/index-format.md) |
-| Limitations | [limitations.md](corpus/docs/limitations.md) | [القيود](docs/ar/limitations.md) |
-| Glossary | [glossary.md](corpus/docs/glossary.md) | [المصطلحات](docs/ar/glossary.md) |
+| Architecture | [architecture.md](docs/architecture.md) | [المعمارية](docs/ar/architecture.md) |
+| Verification | [verification.md](docs/verification.md) | [التحقق](docs/ar/verification.md) |
+| Limits | [limits.md](docs/limits.md) | [الحدود](docs/ar/limits.md) |
+| Chunking | [chunking.md](docs/chunking.md) | [التقطيع](docs/ar/chunking.md) |
+| BM25 | [bm25.md](docs/bm25.md) | [ترتيب BM25](docs/ar/bm25.md) |
+| Hashed dense retrieval | [dense.md](docs/dense.md) | [الاسترجاع الكثيف](docs/ar/dense.md) |
+| Fusion | [fusion.md](docs/fusion.md) | [دمج الرُّتب](docs/ar/fusion.md) |
+| Answers and refusal | [answers.md](docs/answers.md) | [الإجابات والرفض](docs/ar/answers.md) |
+| Citations | [citations.md](docs/citations.md) | [الاقتباسات](docs/ar/citations.md) |
+| MCP server | [mcp.md](docs/mcp.md) | [خادم MCP](docs/ar/mcp.md) |
+| CLI and operations | [operations.md](docs/operations.md) | [التشغيل](docs/ar/operations.md) |
+| Evaluation | [evaluation.md](docs/evaluation.md) | [التقييم](docs/ar/evaluation.md) |
+| Security | [security.md](docs/security.md) | [الأمان](docs/ar/security.md) |
+| Index format | [index-format.md](docs/index-format.md) | [صيغة الفهرس](docs/ar/index-format.md) |
+| Glossary | [glossary.md](docs/glossary.md) | [المصطلحات](docs/ar/glossary.md) |
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. Copyright (c) 2026 Mohamed Salahy. See [LICENSE](LICENSE).
