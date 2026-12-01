@@ -1,6 +1,6 @@
 {
   "name": "Akasha",
-  "description": "Deterministic citation-grounded retrieval platform with hybrid BM25 + dense ranking and an MCP server",
+  "description": "Deterministic citation-grounded retrieval over local Markdown and text with verified quotes and fail-closed refusal",
   "stack": [
     "python"
   ],
