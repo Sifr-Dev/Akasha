@@ -3,12 +3,12 @@ title: التشغيل وواجهة سطر الأوامر
 tags: cli, operations, indexing, arabic
 date: 2026-11-28
 lang: ar
-translation_of: corpus/docs/operations.md
+translation_of: docs/operations.md
 ---
 
 # التشغيل وواجهة سطر الأوامر
 
-[English](../../corpus/docs/operations.md) · **العربية**
+[English](../operations.md) · **العربية**
 
 الفهرس ملف JSON واحد يُكتب ذريًا إلى `.akasha/index.json` افتراضيًا. ويخزّن
 متون المستندات وإزاحات المقاطع وإحصاءات BM25 والمتجهات الكثيفة. وملف الفهرس

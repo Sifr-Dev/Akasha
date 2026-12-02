@@ -3,12 +3,12 @@ title: الثقة وحدود الأمان
 tags: security, trust, local, arabic
 date: 2026-11-27
 lang: ar
-translation_of: corpus/docs/security.md
+translation_of: docs/security.md
 ---
 
 # الثقة وحدود الأمان
 
-[English](../../corpus/docs/security.md) · **العربية**
+[English](../security.md) · **العربية**
 
 يفترض Akasha أن المجموعة بيانات لا شيفرة. تُقرأ المستندات كنص UTF-8؛ ولا شيء
 يُنفَّذ أو يُستورَد أو يُفسَّر كقالب. ولا يجري الخادم أي اتصالات شبكية صادرة ولا

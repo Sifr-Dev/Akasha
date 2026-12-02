@@ -3,12 +3,12 @@ title: المصطلحات
 tags: glossary, reference, arabic
 date: 2026-11-20
 lang: ar
-translation_of: corpus/docs/glossary.md
+translation_of: docs/glossary.md
 ---
 
 # المصطلحات
 
-[English](../../corpus/docs/glossary.md) · **العربية**
+[English](../glossary.md) · **العربية**
 
 **المقطع (Chunk)**: نطاق محارف متصل من متن مستند، له مُعرّف ثابت وإزاحات نصف
 مفتوحة. تتداخل المقاطع كي تظل الجملة القريبة من حدّ قابلة للاسترجاع.

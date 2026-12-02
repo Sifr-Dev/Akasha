@@ -3,12 +3,12 @@ title: التقطيع والمُعرّفات الثابتة
 tags: chunking, offsets, indexing, arabic
 date: 2026-11-21
 lang: ar
-translation_of: corpus/docs/chunking.md
+translation_of: docs/chunking.md
 ---
 
 # التقطيع والمُعرّفات الثابتة
 
-[English](../../corpus/docs/chunking.md) · **العربية**
+[English](../chunking.md) · **العربية**
 
 نافذة التقطيع الافتراضية 640 محرفًا مع تداخل 120 محرفًا. القيمتان قابلتان
 للضبط عبر `--window` و`--overlap` عند بناء الفهرس. ولا يتجاوز أي مقطع عرض

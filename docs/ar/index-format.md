@@ -3,12 +3,12 @@ title: صيغة الفهرس وقابلية إعادة الإنتاج
 tags: indexing, determinism, schema, arabic
 date: 2026-11-19
 lang: ar
-translation_of: corpus/docs/index-format.md
+translation_of: docs/index-format.md
 ---
 
 # صيغة الفهرس وقابلية إعادة الإنتاج
 
-[English](../../corpus/docs/index-format.md) · **العربية**
+[English](../index-format.md) · **العربية**
 
 ملف الفهرس كائن JSON يحوي حقل مخطط، وإعدادات التقطيع، وقائمة المستندات، وقائمة
 المقاطع، وإحصاءات BM25، والمتجهات الكثيفة. وتُرتَّب المستندات بمُعرّف المستند

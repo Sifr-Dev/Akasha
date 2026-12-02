@@ -3,12 +3,12 @@ title: الاسترجاع الكثيف القائم على التجزئة
 tags: retrieval, dense, embeddings, arabic
 date: 2026-11-23
 lang: ar
-translation_of: corpus/docs/dense.md
+translation_of: docs/dense.md
 ---
 
 # الاسترجاع الكثيف القائم على التجزئة
 
-[English](../../corpus/docs/dense.md) · **العربية**
+[English](../dense.md) · **العربية**
 
 المُسترجِع الكثيف إسقاط حتمي بتجزئة السمات، وليس شبكة عصبية. يستخدم المُسترجِع
 الكثيف تجزئة مميزة بإشارة إلى 2048 بُعدًا افتراضيًا. تُجزَّأ كل سمة بـ BLAKE2b؛

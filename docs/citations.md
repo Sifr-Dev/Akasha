@@ -6,9 +6,9 @@ date: 2026-11-26
 
 # Citation Integrity
 
-Every answer carries one or more citations. A citation contains the document id,
-the chunk id, the source path, the title, the character start, the character
-end, and the exact quote. Offsets are half-open: the quote is the substring from
+Every answer carries one citation. A citation contains the document id, the
+chunk id, the source path, the title, the character start, the character end,
+and the exact quote. Offsets are half-open: the quote is the substring from
 start up to but not including end.
 
 Before returning an answer, Akasha re-reads the cited range from the stored
@@ -20,8 +20,7 @@ outside its chunk is treated as a verification failure. Tests assert both
 properties directly against the index rather than trusting the assembler.
 
 Because quotes are exact and offsets are stable, a caller can highlight the
-source text or hash the quote to build an audit trail. Citation ids are derived
-from content, not from a database sequence.
+source text or hash the quote to build an audit trail.
 
 A citation is not a confidence signal. It proves that the quoted text exists at
 the stated location, not that the text answers the question. The support score
