@@ -168,11 +168,19 @@ def answer_question(
     best_matched: list[str] = []
     scored: list[tuple[float, Candidate, float, list[str]]] = []
     for candidate in candidates:
-        tokens = set(tokenize(_scoring_text(candidate.text)))
-        matched = _matched_terms(query_terms, tokens)
+        candidate_tokens = tokenize(_scoring_text(candidate.text))
+        token_set = set(candidate_tokens)
+        matched = _matched_terms(query_terms, token_set)
         coverage = sum(weights[term] for term in matched) / total_weight if total_weight else 0.0
         prior = 1.0 - (candidate.rank - 1) / max(1, len(hits))
-        score = 0.75 * coverage + 0.15 * min(1.0, len(matched) / 5.0) + 0.10 * prior
+        lead = (
+            1.0
+            if any(
+                stems_match(term, token) for term in query_terms for token in candidate_tokens[:3]
+            )
+            else 0.0
+        )
+        score = 0.70 * coverage + 0.15 * min(1.0, len(matched) / 5.0) + 0.10 * prior + 0.05 * lead
         if candidate.heading:
             score -= 0.25
         scored.append((score, candidate, coverage, matched))
