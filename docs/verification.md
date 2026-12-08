@@ -94,3 +94,4 @@ the quote answers the question; that is the support score's job, and support is
 a heuristic. The evaluation is small and self-authored, so it is a regression
 baseline rather than an independent benchmark. The MCP tests cover the local
 stdio transport only; there is no HTTP transport to test.
+
