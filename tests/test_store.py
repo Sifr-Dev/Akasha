@@ -44,7 +44,7 @@ def test_date_filters_are_inclusive(mini_index: AkashaIndex) -> None:
     hits = mini_index.search(
         "protocol",
         top_k=10,
-        filters=Filters(date_from="2025-01-06", date_to="2025-01-06"),
+        filters=Filters(date_from="2026-02-20", date_to="2026-02-20"),
     )
     assert hits
     assert {hit.doc_id for hit in hits} == {"beta"}
@@ -61,7 +61,7 @@ def test_date_filter_excludes_undated_documents(documents) -> None:
         ),
     ]
     index = AkashaIndex.build(documents)
-    hits = index.search("protocol", top_k=10, filters=Filters(date_from="2025-01-06"))
+    hits = index.search("protocol", top_k=10, filters=Filters(date_from="2026-01-01"))
     assert hits
     assert "undated" not in {hit.doc_id for hit in hits}
 
@@ -70,7 +70,7 @@ def test_combined_filters(mini_index: AkashaIndex) -> None:
     hits = mini_index.search(
         "protocol",
         top_k=10,
-        filters=Filters(source="handbook/*", tags=("protocol",), date_to="2025-01-06"),
+        filters=Filters(source="handbook/*", tags=("protocol",), date_to="2026-01-31"),
     )
     assert hits
     assert {hit.doc_id for hit in hits} == {"alpha"}
@@ -84,7 +84,7 @@ def test_invalid_filter_dates_are_rejected(mini_index: AkashaIndex) -> None:
     with pytest.raises(ValueError):
         mini_index.search("protocol", filters=Filters(date_from="02/20/2026"))
     with pytest.raises(ValueError):
-        mini_index.search("protocol", filters=Filters(date_from="2025-01-06", date_to="2025-01-06"))
+        mini_index.search("protocol", filters=Filters(date_from="2026-05-01", date_to="2026-01-01"))
 
 
 @pytest.mark.parametrize("mode", ["bm25", "dense", "hybrid"])
