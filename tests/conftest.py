@@ -51,7 +51,7 @@ def documents() -> list[Document]:
             source="handbook/alpha.md",
             title="Alpha Protocol",
             tags=("protocol", "key"),
-            date="2025-01-06",
+            date="2026-01-10",
         ),
         make_document(
             "beta",
@@ -60,7 +60,7 @@ def documents() -> list[Document]:
             source="handbook/beta.md",
             title="Beta Protocol",
             tags=("protocol", "storage"),
-            date="2025-01-06",
+            date="2026-02-20",
         ),
         make_document(
             "gamma",
@@ -68,7 +68,7 @@ def documents() -> list[Document]:
             source="notes/gamma.txt",
             title="Gamma Notes",
             tags=("reference",),
-            date="2025-01-06",
+            date="2026-03-05",
         ),
     ]
 
