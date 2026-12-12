@@ -271,7 +271,7 @@ Python 3.12 و3.13.
 | صيغة الفهرس | [index-format.md](docs/index-format.md) | [صيغة الفهرس](docs/ar/index-format.md) |
 | المصطلحات | [glossary.md](docs/glossary.md) | [المصطلحات](docs/ar/glossary.md) |
 
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/akasha/">Akasha</a> · part of <a href="https://sifr.is-a.dev">Sifr</a></sub></p>
+<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/brand/lockup-horizontal-light.svg"><img src="assets/brand/lockup-horizontal-dark.svg" alt="Sifr" width="240"></picture><br><sub><a href="https://sifr.is-a.dev/p/akasha/">Akasha</a> · part of <a href="https://sifr.is-a.dev">Sifr</a> · <a href="assets/brand/README.md">Brand assets</a></sub></p>
 
 ## الترخيص
 
