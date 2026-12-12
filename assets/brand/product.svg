@@ -1,16 +1,1 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_4_5434)">
-<path d="M64 0H0V64H64V0Z" fill="#020307"/>
-<path d="M64 0H0V64H64V0Z" fill="#E8EDE9"/>
-<path d="M17.3333 10.6667H9.33331V53.3333H17.3333V10.6667Z" fill="#020307"/>
-<path d="M54.6667 10.6667H46.6667V53.3333H54.6667V10.6667Z" fill="#020307"/>
-<path d="M41.3334 18.6667H22.6667V23.4667H41.3334V18.6667Z" fill="#020307"/>
-<path d="M41.3334 29.6H22.6667V34.4H41.3334V29.6Z" fill="#020307"/>
-<path d="M34.9334 40.5333H22.6667V45.3333H34.9334V40.5333Z" fill="#020307"/>
-</g>
-<defs>
-<clipPath id="clip0_4_5434">
-<rect width="64" height="64" fill="white"/>
-</clipPath>
-</defs>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512" role="img" aria-label="akasha emblem"><rect x="2" y="2" width="96" height="96" rx="2" fill="#FFFFFF" stroke="#11131A" stroke-width="4"/><rect x="18" y="18" width="64" height="64" fill="none" stroke="#0D0F17" stroke-width="6.5"/><rect x="32" y="32" width="36" height="36" fill="#2346F5" transform="rotate(45 50.0 50.0)"/><circle cx="50" cy="50" r="7" fill="#DC3522"/></svg>
