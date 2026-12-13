@@ -257,7 +257,6 @@ Python 3.12 و3.13.
 | --- | --- | --- |
 | المعمارية | [architecture.md](docs/architecture.md) | [المعمارية](docs/ar/architecture.md) |
 | التحقق | [verification.md](docs/verification.md) | [التحقق](docs/ar/verification.md) |
-| الحدود | [limits.md](docs/limits.md) | [الحدود](docs/ar/limits.md) |
 | التقطيع | [chunking.md](docs/chunking.md) | [التقطيع](docs/ar/chunking.md) |
 | BM25 | [bm25.md](docs/bm25.md) | [ترتيب BM25](docs/ar/bm25.md) |
 | الاسترجاع الكثيف | [dense.md](docs/dense.md) | [الاسترجاع الكثيف](docs/ar/dense.md) |
