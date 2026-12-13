@@ -265,7 +265,6 @@ change the golden baseline.
 | --- | --- | --- |
 | Architecture | [architecture.md](docs/architecture.md) | [المعمارية](docs/ar/architecture.md) |
 | Verification | [verification.md](docs/verification.md) | [التحقق](docs/ar/verification.md) |
-| Limits | [limits.md](docs/limits.md) | [الحدود](docs/ar/limits.md) |
 | Chunking | [chunking.md](docs/chunking.md) | [التقطيع](docs/ar/chunking.md) |
 | BM25 | [bm25.md](docs/bm25.md) | [ترتيب BM25](docs/ar/bm25.md) |
 | Hashed dense retrieval | [dense.md](docs/dense.md) | [الاسترجاع الكثيف](docs/ar/dense.md) |

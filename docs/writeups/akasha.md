@@ -38,16 +38,6 @@ The hybrid run produced identical output on all 26 questions across two passes, 
 
 Those scores are a regression baseline and I say so in the limits page. I wrote the questions against a corpus I also wrote, both rankers put the right document in the top three, and no independently authored benchmark was involved. The number that matters more to me is the refusal accuracy: all six unanswerable questions were refused, not answered with a nearby sentence.
 
-## What it does not do
-
-It does not generate prose. It cannot paraphrase, summarise or chain two facts. It does not resolve pronouns, do arithmetic or synthesise across documents. Those questions get a refusal.
-
-The dense side cannot equate "car" with "automobile", recognise paraphrase, or handle negation. Hash collisions add noise and 2048 dimensions saturate as a corpus grows.
-
-Tokenisation is English. Arabic, Chinese, Cyrillic and Devanagari text loads as UTF-8 and can be quoted, but its words never become search terms, so retrieval over such a corpus is effectively random. I did not ship a multilingual tokenizer, and I do not claim one.
-
-The index is a single JSON file held in memory with no sharding, no incremental update and no document deletion. The ceiling is RAM and the cost of parsing one JSON document. The demo corpus is eight documents and I make no production-scale claim.
-
 ## What I took from building it
 
 A verified citation is a weaker claim than it sounds, and a stronger one than most systems make. It proves the quoted bytes exist at the stated offsets. It does not prove the quote answers the question: a citation can verify while support is low. Keeping those two signals separate, and reporting both, is what makes the output checkable by someone who does not trust me.
@@ -95,16 +85,6 @@ The refusal path was more work than the answering path. Making refusal a first-c
 وأخرج التشغيل المدمج النتيجة نفسها في الأسئلة الستة والعشرين على مرّتين، وهذا هو فحص الحتمية.
 
 هذه الدرجات خط أساس للانحدار، وأقول ذلك صراحة في صفحة الحدود. فقد كتبت الأسئلة على مجموعة كتبتها أنا أيضًا، وكلا المرتّبين يضع المستند الصحيح ضمن أفضل ثلاثة، ولم يستخدم أي معيار مكتوب باستقلال. والرقم الأهم عندي هو دقة الرفض: رُفضت الأسئلة الستة التي لا إجابة لها جميعًا، ولم تُجب بجملة قريبة.
-
-## ما لا يفعله
-
-لا يولّد نصًا. ولا يعيد الصياغة ولا يلخّص ولا يربط حقيقتين. ولا يحل ضميرًا ولا يجري حسابًا ولا يجمع بين مستندات. تلك الأسئلة تُرفض.
-
-ولا يستطيع الجانب الكثيف مساواة "سيارة" بـ"عربة"، ولا تمييز إعادة الصياغة، ولا التعامل مع النفي. وتضيف تصادمات التجزئة ضجيجًا، وتشبع الأبعاد الـ2048 مع نمو المجموعة.
-
-والتقطيع إنجليزي. فالنص العربي والصيني والكريلي والديوناغري يُحمّل بترميز UTF-8 ويمكن اقتباسه، لكن كلماته لا تصبح مصطلحات بحث، فاسترجاع مجموعة كهذه شبه عشوائي. لم أضمّن مقطّعًا متعدد اللغات ولا أدعي ذلك.
-
-والفهرس ملف JSON واحد في الذاكرة، بلا تقسيم ولا تحديث تزايدي ولا حذف مستندات. والسقف هو الذاكرة وكلفة تحليل ملف JSON واحد. ومجموعة العرض ثمانية مستندات، ولا أزعم مقياس إنتاج.
 
 ## ما أخذته من بنائه
 

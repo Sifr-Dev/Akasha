@@ -86,12 +86,3 @@ $ uv run pytest -q
 $ uv run akasha index --corpus corpus
 $ uv run akasha eval --out eval/results.json
 ```
-
-## What verification does not cover
-
-The citation check proves that the quoted bytes exist. It does not prove that
-the quote answers the question; that is the support score's job, and support is
-a heuristic. The evaluation is small and self-authored, so it is a regression
-baseline rather than an independent benchmark. The MCP tests cover the local
-stdio transport only; there is no HTTP transport to test.
-
