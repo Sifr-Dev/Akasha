@@ -6,7 +6,7 @@
 
 **English** · [العربية](README.ar.md)
 
-<p align="center"><img src="assets/brand/product.svg" alt="Akasha" width="64" height="64"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Sifr-Dev/akasha/main/.github/banner.svg" alt="Akasha" width="72" height="72"></p>
 
 Ask questions of your own Markdown and text files, and get answers that quote the
 exact source span. Akasha finds passages with Okapi BM25 and a hashed-vector
