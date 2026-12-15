@@ -227,6 +227,33 @@ not because this corpus proves a gain.
 Environment for the recorded run: AMD Ryzen 7 7435HS, 16 logical CPUs,
 Linux 7.3.6-zen1, Python 3.12.16, single process, no GPU.
 
+## Benchmarks (measured 2026-12-15)
+
+Retrieval-only timing over the bundled demo corpus (`corpus/handbook`), via
+`scripts/bench.py`. It builds the index once (untimed), runs one untimed
+warm-up pass over the golden questions, then times 50 hybrid searches
+(`top_k=5`) with `time.perf_counter`, cycling the `eval/golden.jsonl`
+questions in order:
+
+```console
+$ uv run python scripts/bench.py
+corpus: corpus
+documents: 8  chunks: 31  characters: 12097
+queries: 50 hybrid searches (top_k=5)
+mean: 0.35 ms
+median: 0.34 ms
+min: 0.16 ms  max: 0.56 ms
+```
+
+Corpus used: 8 documents, 31 chunks, 12,097 characters. Measured mean
+**0.35 ms**, median **0.34 ms** per query. Repeated runs in the same session
+ranged from 0.35 ms to 0.52 ms mean — sub-millisecond timing noise on a
+31-chunk corpus — so treat the figures as order-of-magnitude for this corpus
+size. Hardware: AMD Ryzen 7 7435HS,
+16 logical CPUs, Linux 7.3.6-zen1-1-zen (x86_64), Python 3.12.16, single
+process, no GPU. This times retrieval only; answer assembly is covered by
+the evaluation table above.
+
 ## Verification
 
 ```console
@@ -240,11 +267,11 @@ $ uv run mypy
 Success: no issues found in 13 source files
 
 $ uv run pytest -q
-223 passed in 5.27s
+220 passed in 5.58s
 ```
 
-The 223 items come from 142 `test_` functions. The gap is parametrization: the
-bilingual-docs checks run once per page (15 pages each), the retrieval-mode check
+The 220 items come from 142 `test_` functions. The gap is parametrization: the
+bilingual-docs checks run once per page (14 pages each), the retrieval-mode check
 runs once per mode (3), and the Porter table expands to 38 stemmer cases.
 
 The tests build the real corpus, run the real MCP subprocess, and execute the
