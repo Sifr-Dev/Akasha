@@ -247,8 +247,8 @@ min: 0.16 ms  max: 0.56 ms
 
 Corpus used: 8 documents, 31 chunks, 12,097 characters. Measured mean
 **0.35 ms**, median **0.34 ms** per query. Repeated runs in the same session
-ranged from 0.35 ms to 0.52 ms mean — sub-millisecond timing noise on a
-31-chunk corpus — so treat the figures as order-of-magnitude for this corpus
+ranged from 0.35 ms to 0.52 ms mean - sub-millisecond timing noise on a
+31-chunk corpus - so treat the figures as order-of-magnitude for this corpus
 size. Hardware: AMD Ryzen 7 7435HS,
 16 logical CPUs, Linux 7.3.6-zen1-1-zen (x86_64), Python 3.12.16, single
 process, no GPU. This times retrieval only; answer assembly is covered by
