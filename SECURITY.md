@@ -20,7 +20,7 @@ and authorization design.
 
 Treat the index artifact (`.akasha/index.json`) as sensitive as the corpus
 itself: it contains full document text. Only load index files produced by a
-trusted local build — loading an untrusted index is not sandboxed.
+trusted local build - loading an untrusted index is not sandboxed.
 
 See [docs/security.md](docs/security.md) for the full trust and security
 boundary.
